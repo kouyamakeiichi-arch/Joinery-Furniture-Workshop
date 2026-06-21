@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有限会社 熊野建具家具製作所 | Kumano Furniture & Joinery</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --wood:#8B5E3C;--wood-light:#C4956A;--wood-dark:#4A2C1A;
+  --ink:#1C1C1C;--cream:#FAF7F2;--warm:#F5EDE0;
+  --gold:#C09850;--muted:#6B5A4E;--border:#D4C4B0;
+  --ja:#1C1C1C;--id:#2D4A6B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* 言語切替 */
+.lang-bar{position:fixed;top:0;left:0;right:0;z-index:2000;background:var(--wood-dark);display:flex;justify-content:flex-end;align-items:center;padding:6px 2rem;gap:8px}
+.lang-btn{padding:4px 14px;font-size:12px;font-weight:700;border:1.5px solid rgba(255,255,255,.3);border-radius:2px;cursor:pointer;letter-spacing:.05em;transition:all .15s;background:transparent;color:rgba(255,255,255,.7);font-family:inherit}
+.lang-btn.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.lang-flag{font-size:14px;margin-right:3px}
+
+/* 言語表示制御 */
+.ja-text,.id-text{display:inline}
+body.lang-ja .id-text{display:none}
+body.lang-id .ja-text{display:none}
+body.lang-ja .id-block{display:none!important}
+body.lang-id .ja-block{display:none!important}
+
+/* NAV */
+nav{position:fixed;top:32px;left:0;right:0;z-index:1000;background:rgba(28,20,14,.92);backdrop-filter:blur(8px);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(196,149,106,.2)}
+.nav-logo{display:flex;flex-direction:column;line-height:1.2}
+.nav-logo-ja{color:#fff;font-family:'Noto Serif JP',serif;font-size:1rem;letter-spacing:.08em}
+.nav-logo-id{color:var(--wood-light);font-size:.75rem;letter-spacing:.05em;font-style:italic;font-family:'Noto Serif',serif}
+.nav-links{display:flex;gap:1.5rem}
+.nav-links a{font-size:.78rem;color:rgba(255,255,255,.7);letter-spacing:.06em;font-weight:500;transition:color .15s;text-decoration:none}
+.nav-links a:hover{color:var(--wood-light)}
+
+/* HERO */
+.hero{position:relative;height:100vh;background:var(--wood-dark);overflow:hidden;margin-top:92px}
+.hero-wood-bg{position:absolute;inset:0;background:linear-gradient(135deg,#2A1A0E 0%,#4A2C1A 30%,#3A2010 60%,#1C1008 100%);opacity:1}
+.hero-grain{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(196,149,106,.03) 2px,rgba(196,149,106,.03) 4px),repeating-linear-gradient(0deg,transparent,transparent 8px,rgba(139,94,60,.05) 8px,rgba(139,94,60,.05) 16px);opacity:1}
+.hero-lines{position:absolute;inset:0;overflow:hidden}
+.hero-lines::before{content:'';position:absolute;top:-50%;left:30%;width:1px;height:200%;background:linear-gradient(to bottom,transparent,rgba(192,152,80,.3),transparent);transform:rotate(15deg)}
+.hero-lines::after{content:'';position:absolute;top:-50%;left:65%;width:1px;height:200%;background:linear-gradient(to bottom,transparent,rgba(196,149,106,.2),transparent);transform:rotate(15deg)}
+.hero-content{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;max-width:1100px;margin:0 auto}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-eyebrow-line{width:40px;height:1px;background:var(--gold)}
+.hero-eyebrow-text{font-size:.78rem;letter-spacing:.2em;color:var(--gold);font-weight:600;text-transform:uppercase}
+.hero-title-ja{font-family:'Noto Serif JP',serif;font-size:clamp(2.2rem,5vw,4rem);color:#fff;font-weight:700;line-height:1.3;letter-spacing:.06em;margin-bottom:.5rem;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-title-id{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2.5vw,1.8rem);color:var(--wood-light);font-style:italic;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .6s forwards;letter-spacing:.05em}
+.hero-catch-ja{font-size:clamp(.95rem,2vw,1.2rem);color:rgba(255,255,255,.8);line-height:2;max-width:580px;margin-bottom:.5rem;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-catch-id{font-size:clamp(.85rem,1.8vw,1.05rem);color:rgba(196,149,106,.8);line-height:1.9;max-width:580px;font-style:italic;opacity:0;animation:fadeUp .8s .8s forwards;margin-bottom:2.5rem}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards;margin-bottom:2.5rem}
+.hero-badge{padding:5px 14px;border:1px solid rgba(192,152,80,.5);font-size:.75rem;color:rgba(255,255,255,.75);letter-spacing:.06em;font-weight:600}
+.hero-btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;padding:.85rem 2rem;font-size:.88rem;font-weight:700;letter-spacing:.08em;border:none;cursor:pointer;text-decoration:none;opacity:0;animation:fadeUp .8s 1s forwards;transition:background .15s}
+.hero-btn:hover{background:var(--wood)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);text-align:center;opacity:0;animation:fadeIn 1s 1.5s forwards}
+.hero-scroll span{display:block;font-size:.7rem;color:rgba(255,255,255,.4);letter-spacing:.15em;margin-bottom:.5rem}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent);margin:0 auto;animation:scrollLine 2s 2s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* INFO STRIP */
+.info-strip{background:var(--wood);padding:1rem 2rem}
+.info-strip .container{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
+.info-item{text-align:center;color:#fff}
+.info-item .ilabel{font-size:.68rem;letter-spacing:.12em;opacity:.7;font-weight:600;margin-bottom:.25rem}
+.info-item .ival{font-size:.95rem;font-weight:700}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-kana{display:block;font-size:.72rem;letter-spacing:.25em;color:var(--wood);font-weight:700;margin-bottom:.5rem}
+.sec-id-sub{display:block;font-size:.82rem;color:var(--wood-light);font-style:italic;font-family:'Playfair Display',serif;margin-bottom:.6rem}
+.sec-title-ja{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:700;color:var(--wood-dark);letter-spacing:.05em;display:block;margin-bottom:.3rem}
+.sec-title-id{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--wood);display:block}
+.sec-divider{width:40px;height:2px;background:var(--gold);margin:1rem auto}
+
+.bg-warm{background:var(--warm)}
+.bg-dark{background:var(--wood-dark)}
+.bg-cream{background:var(--cream)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-photo-box{background:var(--wood-dark);aspect-ratio:4/3;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.about-photo-box::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#4A2C1A,#8B5E3C)}
+.about-photo-box span{position:relative;z-index:1;opacity:.6}
+.about-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.about-table td{padding:.7rem .8rem;border-bottom:1px solid var(--border);vertical-align:top}
+.about-table td:first-child{font-weight:700;color:var(--wood-dark);white-space:nowrap;width:120px}
+.bilingual-label{display:flex;flex-direction:column;gap:2px}
+.bilingual-label .lbl-ja{font-size:.85rem;font-weight:700;color:var(--wood-dark)}
+.bilingual-label .lbl-id{font-size:.75rem;color:var(--wood);font-style:italic}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.svc-card{background:#fff;border-radius:2px;padding:2rem;border-top:3px solid var(--wood);box-shadow:0 2px 16px rgba(139,94,60,.08);transition:transform .2s}
+.svc-card:hover{transform:translateY(-4px)}
+.svc-icon{font-size:2.5rem;margin-bottom:1rem;display:block}
+.svc-name-ja{font-family:'Noto Serif JP',serif;font-size:1.1rem;font-weight:700;color:var(--wood-dark);margin-bottom:.3rem}
+.svc-name-id{font-size:.88rem;color:var(--wood);font-style:italic;margin-bottom:.75rem;font-family:'Playfair Display',serif}
+.svc-desc-ja{font-size:.86rem;color:var(--muted);line-height:1.9;margin-bottom:.4rem}
+.svc-desc-id{font-size:.82rem;color:#8B7060;line-height:1.8;font-style:italic}
+
+/* STAFF */
+.staff-section{background:var(--wood-dark);color:#fff;padding:5rem 2rem}
+.staff-intro{text-align:center;margin-bottom:3rem}
+.staff-intro .sec-kana{color:var(--gold)}
+.staff-intro .sec-title-ja{color:#fff}
+.staff-intro .sec-title-id{color:var(--wood-light)}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.staff-card{background:rgba(255,255,255,.07);border:1px solid rgba(196,149,106,.2);border-radius:2px;padding:1.5rem;text-align:center;transition:background .2s}
+.staff-card:hover{background:rgba(255,255,255,.12)}
+.staff-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--wood),var(--wood-light));margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem;border:2px solid rgba(192,152,80,.4)}
+.staff-flag{font-size:1.4rem;margin-bottom:.4rem;display:block}
+.staff-role-ja{font-size:.8rem;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:.3rem}
+.staff-role-id{font-size:.75rem;color:var(--wood-light);font-style:italic;margin-bottom:.6rem}
+.staff-name{font-family:'Noto Serif JP',serif;font-size:1rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.staff-spec-ja{font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.7}
+.staff-spec-id{font-size:.76rem;color:rgba(196,149,106,.7);font-style:italic;line-height:1.6}
+.staff-team-label{text-align:center;margin:2rem 0 1rem}
+.staff-team-label .tl-ja{font-family:'Noto Serif JP',serif;font-size:1rem;color:var(--gold);font-weight:700;margin-bottom:.2rem}
+.staff-team-label .tl-id{font-size:.85rem;color:var(--wood-light);font-style:italic}
+.staff-divider{border:none;border-top:1px solid rgba(196,149,106,.2);margin:1.5rem 0}
+
+/* WORKS */
+.works-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.work-card{background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 2px 16px rgba(139,94,60,.08)}
+.work-img{height:200px;background:linear-gradient(135deg,var(--wood-dark),var(--wood));display:flex;align-items:center;justify-content:center;font-size:3rem}
+.work-body{padding:1.2rem}
+.work-cat{font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.08em;margin-bottom:.4rem}
+.work-title-ja{font-family:'Noto Serif JP',serif;font-size:.95rem;font-weight:700;color:var(--wood-dark);margin-bottom:.2rem}
+.work-title-id{font-size:.82rem;color:var(--wood);font-style:italic}
+
+/* INDONESIA CONNECTION */
+.indo-section{background:linear-gradient(135deg,#1A2A1E,#0E1A2A);color:#fff;padding:5rem 2rem;position:relative;overflow:hidden}
+.indo-section::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,.01) 30px,rgba(255,255,255,.01) 31px)}
+.indo-inner{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.indo-flags{font-size:2.5rem;margin-bottom:1.5rem;display:flex;justify-content:center;align-items:center;gap:1rem}
+.indo-flags span{font-size:2rem}
+.indo-title-ja{font-family:'Noto Serif JP',serif;font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.indo-title-id{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:#7EB8A0;margin-bottom:2rem}
+.indo-msg-ja{font-size:.95rem;line-height:2.2;color:rgba(255,255,255,.85);margin-bottom:1rem;max-width:700px;margin-left:auto;margin-right:auto}
+.indo-msg-id{font-size:.9rem;line-height:2;color:rgba(126,184,160,.85);font-style:italic;max-width:700px;margin:0 auto 2rem}
+.indo-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.indo-badge{padding:6px 16px;border:1px solid rgba(126,184,160,.4);font-size:.78rem;color:rgba(255,255,255,.8);letter-spacing:.05em}
+.indo-quote{background:rgba(255,255,255,.05);border-left:3px solid #7EB8A0;padding:1.2rem 1.5rem;text-align:left;max-width:600px;margin:0 auto;border-radius:0 4px 4px 0}
+.indo-quote p{font-size:.88rem;color:rgba(255,255,255,.8);line-height:2;margin-bottom:.5rem}
+.indo-quote p:last-child{font-style:italic;color:rgba(126,184,160,.9);margin-bottom:0}
+
+/* ACCESS */
+.access-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.access-table{width:100%;border-collapse:collapse}
+.access-table td{padding:.75rem .8rem;border-bottom:1px solid var(--border);font-size:.9rem;vertical-align:top}
+.access-table td:first-child{width:110px;font-weight:700;color:var(--wood-dark)}
+.map-box{background:var(--wood-dark);border-radius:2px;overflow:hidden;height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;color:rgba(255,255,255,.5);font-size:.85rem}
+.map-box a{color:var(--wood-light);font-weight:700;font-size:.9rem;text-decoration:underline}
+
+/* CONTACT */
+.contact-box{max-width:680px;margin:0 auto}
+.contact-methods{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2.5rem}
+.cmethod{background:#fff;border-radius:2px;padding:1.5rem;border-top:3px solid var(--wood);text-align:center;box-shadow:0 2px 12px rgba(139,94,60,.07)}
+.cmethod-icon{font-size:2rem;margin-bottom:.6rem}
+.cmethod-label-ja{font-size:.82rem;font-weight:700;color:var(--wood-dark);margin-bottom:.2rem}
+.cmethod-label-id{font-size:.75rem;color:var(--wood);font-style:italic;margin-bottom:.8rem}
+.cmethod-val{font-size:1.05rem;font-weight:700;color:var(--ink)}
+form{display:flex;flex-direction:column;gap:.9rem}
+form input,form textarea,form select{padding:.85rem 1rem;border:1.5px solid var(--border);border-radius:2px;font-size:.9rem;font-family:inherit;background:var(--cream);color:var(--ink);transition:border .15s}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--wood)}
+form textarea{min-height:120px;resize:vertical}
+.form-label{display:flex;flex-direction:column;gap:2px;font-size:.8rem;color:var(--muted)}
+.form-label span{font-size:.72rem;font-style:italic;color:var(--wood-light)}
+.form-btn{background:var(--wood);color:#fff;border:none;padding:1rem;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.08em;transition:background .15s}
+.form-btn:hover{background:var(--wood-dark)}
+
+/* FOOTER */
+footer{background:var(--wood-dark);color:rgba(255,255,255,.65);padding:4rem 2rem;text-align:center}
+.footer-logo-ja{font-family:'Noto Serif JP',serif;font-size:1.2rem;color:#fff;letter-spacing:.08em;margin-bottom:.3rem}
+.footer-logo-id{font-family:'Playfair Display',serif;font-size:.95rem;font-style:italic;color:var(--wood-light);margin-bottom:1.5rem}
+footer p{font-size:.82rem;margin:.25rem 0}
+.footer-copy{margin-top:2rem;font-size:.73rem;opacity:.35}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:768px){
+  .about-grid,.access-grid,.contact-methods{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:3.5rem 1.2rem}
+  .hero-content{padding:0 1.5rem}
+}
+
+/* ===== スマホ対応 by YUSHIRO STUDIO ===== */
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.nav-toggle span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:all .25s;}
+.nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.nav-toggle.open span:nth-child(2){opacity:0;}
+.nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;z-index:998;flex-direction:column;padding:1rem 1.5rem 1.5rem;}
+.nav-mobile.open{display:flex;}
+.nav-mobile a{padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+nav{padding:0 1rem!important;}
+.nav-links{display:none!important;}
+.nav-toggle{display:flex!important;}
+.hero,.about-grid,.template-intro,.contact-inner,[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}
+.grid3,.grid4,.reasons-grid,.plans-grid,.works-grid,.templates-grid,.str-grid,.menu-grid,.case-grid{grid-template-columns:1fr!important;}
+.flow-steps{grid-template-columns:1fr 1fr!important;}
+.flow-steps::before{display:none!important;}
+.step-card{flex-direction:column!important;gap:1rem!important;}
+h1,.hero-title,.hero-catch,.sec-ja{font-size:clamp(1.4rem,5vw,2.2rem)!important;}
+h2,.plan-name{font-size:clamp(1rem,4vw,1.4rem)!important;}
+section{padding:3rem 1.2rem!important;}
+.hero-wood-panel,.hero-left{padding:3rem 1.2rem!important;}
+.hero-right{padding:2.5rem 1.2rem!important;}
+.contact-form-wrap,[class*="form-wrap"]{padding:1.5rem!important;}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+input,textarea,select{font-size:16px!important;}
+}
+@media(max-width:600px){
+.flow-steps{grid-template-columns:1fr!important;}
+}
+
+
+.ys-nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;
+padding:6px;background:none;border:none;z-index:1001;}
+.ys-nav-toggle span{display:block;width:22px;height:2px;
+background:currentColor;border-radius:2px;transition:all .25s;}
+.ys-nav-toggle.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.ys-nav-toggle.open span:nth-child(2){opacity:0;}
+.ys-nav-toggle.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.ys-nav-mobile{display:none;position:fixed;top:60px;left:0;right:0;
+background:rgba(28,20,14,.92);z-index:999;flex-direction:column;
+padding:1rem 1.5rem 1.5rem;border-bottom:2px solid rgba(0,0,0,.1);}
+.ys-nav-mobile.open{display:flex;}
+.ys-nav-mobile a{padding:.75rem 0;border-bottom:1px solid rgba(0,0,0,.08);
+font-size:.95rem;font-weight:600;}
+@media(max-width:768px){
+  .ys-nav-toggle{display:flex!important;}
+}
+</style>
+</head>
+<body class="lang-ja">
+
+<!-- 言語バー -->
+<div class="lang-bar">
+  <button class="lang-btn on" id="btn-ja" onclick="setLang('ja')"><span class="lang-flag">🇯🇵</span>日本語</button>
+  <button class="lang-btn" id="btn-id" onclick="setLang('id')"><span class="lang-flag">🇮🇩</span>Bahasa Indonesia</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-ja">有限会社 熊野建具家具製作所</span>
+    <span class="nav-logo-id">Kumano Furniture &amp; Joinery Co., Ltd.</span>
+  </div>
+  <div class="nav-links">
+    <a href="#about"><span class="ja-text">会社概要</span><span class="id-text">Tentang Kami</span></a>
+    <a href="#services"><span class="ja-text">事業内容</span><span class="id-text">Layanan</span></a>
+    <a href="#staff"><span class="ja-text">スタッフ</span><span class="id-text">Tim Kami</span></a>
+    <a href="#works"><span class="ja-text">施工実績</span><span class="id-text">Portofolio</span></a>
+    <a href="#indonesia"><span class="ja-text">インドネシアとの絆</span><span class="id-text">Ikatan Indonesia</span></a>
+    <a href="#contact"><span class="ja-text">お問い合わせ</span><span class="id-text">Kontak</span></a>
+  </div>
+
+  <button class="ys-nav-toggle" id="ysNavToggle" aria-label="メニュー"><span></span><span></span><span></span></button>
+</nav>
+<div class="ys-nav-mobile" id="ysNavMobile">
+  <a href="#about" onclick="ysCloseMenu()">会社概要Tentang Kami</a>
+  <a href="#services" onclick="ysCloseMenu()">事業内容Layanan</a>
+  <a href="#staff" onclick="ysCloseMenu()">スタッフTim Kami</a>
+  <a href="#works" onclick="ysCloseMenu()">施工実績Portofolio</a>
+  <a href="#indonesia" onclick="ysCloseMenu()">インドネシアとの絆Ikatan Indonesia</a>
+  <a href="#contact" onclick="ysCloseMenu()">お問い合わせKontak</a>
+</div>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-wood-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-line"></span>
+      <span class="hero-eyebrow-text">Tomakomai, Hokkaido — Since 1990s</span>
+    </div>
+    <h1 class="hero-title-ja ja-block">熊野建具家具製作所</h1>
+    <h1 class="hero-title-id id-block">Kumano Furniture &amp; Joinery</h1>
+    <p class="hero-catch-ja ja-block">北海道苫小牧から、手仕事の誠実さを届ける。<br>建具・家具・内装工事のプロフェッショナル集団。</p>
+    <p class="hero-catch-id id-block">Menghadirkan kejujuran kerajinan tangan dari Tomakomai, Hokkaido.<br>Tim profesional untuk pintu, furnitur &amp; pekerjaan interior.</p>
+    <div class="hero-badges">
+      <span class="hero-badge ja-block">🏗 建具工事業</span>
+      <span class="hero-badge ja-block">🪵 家具製造</span>
+      <span class="hero-badge ja-block">🔨 内装仕上工事</span>
+      <span class="hero-badge ja-block">🇮🇩 インドネシア人職人在籍</span>
+      <span class="hero-badge id-block">🏗 Pekerjaan Kusen &amp; Pintu</span>
+      <span class="hero-badge id-block">🪵 Pembuatan Furnitur</span>
+      <span class="hero-badge id-block">🔨 Interior Finishing</span>
+      <span class="hero-badge id-block">🇮🇩 Ada 6 Pengrajin Indonesia</span>
+    </div>
+    <a href="#contact" class="hero-btn">
+      <span class="ja-text">お問い合わせ・ご相談</span>
+      <span class="id-text">Hubungi Kami</span>
+      <span>→</span>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</div>
+
+<!-- INFO STRIP -->
+<div class="info-strip">
+  <div class="container">
+    <div class="info-item"><div class="ilabel">📞 TEL</div><div class="ival">0144-55-2771</div></div>
+    <div class="info-item"><div class="ilabel ja-block">📍 所在地</div><div class="ilabel id-block">📍 Alamat</div><div class="ival ja-block">北海道苫小牧市新開町3-9-5</div><div class="ival id-block">Shinkai-cho 3-9-5, Tomakomai, Hokkaido</div></div>
+    <div class="info-item"><div class="ilabel ja-block">🔨 建設業許可</div><div class="ilabel id-block">🔨 Izin Konstruksi</div><div class="ival ja-block">大工・内装・建具工事業</div><div class="ival id-block">Kayu, Interior, Pintu</div></div>
+    <div class="info-item"><div class="ilabel">👷 Staff</div><div class="ival ja-block">日本人 4名 ＋ インドネシア人 6名</div><div class="ival id-block">4 Jepang + 6 Indonesia</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-kana ja-block">COMPANY PROFILE</span>
+    <span class="sec-kana id-block">PROFIL PERUSAHAAN</span>
+    <span class="sec-title-ja ja-block">会社概要</span>
+    <span class="sec-title-id id-block">Tentang Perusahaan</span>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="about-grid reveal">
+    <div>
+      <div class="about-photo-box"><span>🪵</span></div>
+      <div style="margin-top:1.5rem;padding:1.5rem;background:#fff;border-radius:2px;border-left:3px solid var(--gold)">
+        <p class="ja-block" style="font-family:'Noto Serif JP',serif;font-size:.95rem;line-height:2.1;color:var(--muted)">北海道苫小牧市新開町に拠点を置く、有限会社熊野建具家具製作所は、建具工事・内装仕上工事・大工工事を中心に、住宅・施設の機能と美しさを支えてきた会社です。<br><br>現在はインドネシア出身の優秀な職人6名を含む、総勢10名のチームで高品質な施工をお届けしています。</p>
+        <p class="id-block" style="font-family:'Noto Serif',serif;font-size:.9rem;line-height:2.1;color:var(--muted);font-style:italic">Berlokasi di Shinkai-cho, Tomakomai, Hokkaido, Kumano Furniture &amp; Joinery Co., Ltd. telah mendukung fungsi dan keindahan hunian serta fasilitas melalui pekerjaan kusen, interior, dan pertukangan.<br><br>Saat ini kami memiliki tim 10 orang, termasuk 6 pengrajin berbakat asal Indonesia, yang menghadirkan kualitas pengerjaan terbaik.</p>
+      </div>
+    </div>
+    <div>
+      <table class="about-table">
+        <tr>
+          <td><div class="bilingual-label"><span class="lbl-ja">会社名</span><span class="lbl-id">Nama Perusahaan</span></div></td>
+          <td><span class="ja-text">有限会社 熊野建具家具製作所</span><span class="id-text">Kumano Furniture &amp; Joinery Co., Ltd.</span></td>
+        </tr>
+        <tr>
+          <td><div class="bilingual-label"><span class="lbl-ja">所在地</span><span class="lbl-id">Alamat</span></div></td>
+          <td><span class="ja-text">〒053-0052<br>北海道苫小牧市新開町3-9-5</span><span class="id-text">〒053-0052<br>3-9-5 Shinkai-cho, Tomakomai, Hokkaido</span></td>
+        </tr>
+        <tr>
+          <td><div class="bilingual-label"><span class="lbl-ja">電話</span><span class="lbl-id">Telepon</span></div></td>
+          <td>0144-55-2771</td>
+        </tr>
+        <tr>
+          <td><div class="bilingual-label"><span class="lbl-ja">業種</span><span class="lbl-id">Bidang Usaha</span></div></td>
+          <td><span class="ja-text">建具工事業・内装仕上工事業・大工工事業</span><span class="id-text">Konstruksi Pintu &amp; Kusen, Interior Finishing, Pertukangan</span></td>
+        </tr>
+        <tr>
+          <td><div class="bilingual-label"><span class="lbl-ja">スタッフ</span><span class="lbl-id">Staf</span></div></td>
+          <td><span class="ja-text">10名（日本人4名・インドネシア人6名）</span><span class="id-text">10 Orang (4 Jepang, 6 Indonesia)</span></td>
+        </tr>
+        <tr>
+          <td><div class="bilingual-label"><span class="lbl-ja">建設業許可</span><span class="lbl-id">Izin Konstruksi</span></div></td>
+          <td><span class="ja-text">大工工事業・内装仕上工事業・建具工事業</span><span class="id-text">Izin resmi untuk pekerjaan kayu, interior &amp; pintu</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-kana ja-block">OUR SERVICES</span>
+    <span class="sec-kana id-block">LAYANAN KAMI</span>
+    <span class="sec-title-ja ja-block">事業内容</span>
+    <span class="sec-title-id id-block">Layanan &amp; Keahlian</span>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <span class="svc-icon">🚪</span>
+      <div class="svc-name-ja ja-block">建具工事</div>
+      <div class="svc-name-id id-block">Pekerjaan Kusen &amp; Pintu</div>
+      <div class="svc-desc-ja ja-block">金属製・木製建具の取付け工事。サッシ、シャッター、自動ドア、カーテンウォール、ふすまなど、あらゆる建具に対応します。</div>
+      <div class="svc-desc-id id-block">Pemasangan kusen dan pintu dari logam maupun kayu. Termasuk sash, shutter, pintu otomatis, curtain wall, dan shoji (pintu geser Jepang).</div>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-icon">🪵</span>
+      <div class="svc-name-ja ja-block">家具製造・家具工事</div>
+      <div class="svc-name-id id-block">Pembuatan &amp; Pemasangan Furnitur</div>
+      <div class="svc-desc-ja ja-block">オーダーメイド家具の製造から取付けまで一貫して対応。住宅・店舗・施設向けの造作家具を職人の手で丁寧に仕上げます。</div>
+      <div class="svc-desc-id id-block">Layanan lengkap mulai dari pembuatan furnitur pesanan hingga pemasangan. Furnitur custom untuk hunian, toko, dan fasilitas dikerjakan dengan tangan terampil para pengrajin kami.</div>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-icon">🔨</span>
+      <div class="svc-name-ja ja-block">大工工事・造作工事</div>
+      <div class="svc-name-id id-block">Pekerjaan Kayu &amp; Finishing Kayu</div>
+      <div class="svc-desc-ja ja-block">型枠工事・造作工事・インテリア工事など幅広い大工仕事に対応。新築から改修まで、確かな技術でお応えします。</div>
+      <div class="svc-desc-id id-block">Pekerjaan kayu yang beragam, mulai dari bekisting, carpentry, hingga interior. Siap menangani proyek baru maupun renovasi dengan keahlian yang handal.</div>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-icon">🏠</span>
+      <div class="svc-name-ja ja-block">内装仕上工事</div>
+      <div class="svc-name-id id-block">Interior Finishing</div>
+      <div class="svc-desc-ja ja-block">天井・壁・床の仕上工事。クロス工事、床仕上げ、LGS・PBなどの軽量ボード工事、たたみ・ふすまなど幅広く対応。</div>
+      <div class="svc-desc-id id-block">Pekerjaan finishing langit-langit, dinding, dan lantai. Termasuk wallpaper, finishing lantai, LGS/PB, tatami, dan fusuma (partisi tradisional Jepang).</div>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-icon">🚿</span>
+      <div class="svc-name-ja ja-block">ユニットバス・設備工事</div>
+      <div class="svc-name-id id-block">Unit Kamar Mandi &amp; Pekerjaan MEP</div>
+      <div class="svc-desc-ja ja-block">ユニットバスの取付け工事、内装間仕切り工事、防音工事なども対応。住まいの快適さを総合的にサポートします。</div>
+      <div class="svc-desc-id id-block">Pemasangan unit kamar mandi, partisi interior, dan pekerjaan peredam suara. Mendukung kenyamanan hunian secara menyeluruh.</div>
+    </div>
+    <div class="svc-card reveal">
+      <span class="svc-icon">📐</span>
+      <div class="svc-name-ja ja-block">オーダーメイド対応</div>
+      <div class="svc-name-id id-block">Layanan Pesanan Khusus</div>
+      <div class="svc-desc-ja ja-block">「こんなものを作りたい」というご要望にお応えします。図面から施工まで、お客様のイメージを形にします。</div>
+      <div class="svc-desc-id id-block">Kami siap mewujudkan keinginan Anda. Dari gambar desain hingga pemasangan, kami mengubah imajinasi pelanggan menjadi kenyataan.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- STAFF -->
+<div class="staff-section" id="staff">
+<div class="container">
+  <div class="staff-intro reveal">
+    <span class="sec-kana">OUR TEAM</span>
+    <span class="sec-title-ja ja-block" style="display:block;margin-bottom:.3rem">スタッフ紹介</span>
+    <span class="sec-title-id id-block" style="display:block;margin-bottom:.3rem;font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--wood-light)">Perkenalan Tim</span>
+    <div class="sec-divider"></div>
+    <p class="ja-block" style="font-size:.88rem;color:rgba(255,255,255,.6);max-width:600px;margin:0 auto;line-height:1.9">日本人職人4名とインドネシア出身の職人6名が、チームワークで高品質な仕事をお届けします。</p>
+    <p class="id-block" style="font-size:.88rem;color:rgba(196,149,106,.7);max-width:600px;margin:0 auto;line-height:1.9;font-style:italic">4 pengrajin Jepang dan 6 pengrajin dari Indonesia bekerja sama sebagai satu tim untuk menghadirkan kualitas terbaik.</p>
+  </div>
+
+  <div class="staff-team-label reveal">
+    <div class="tl-ja ja-block">🇯🇵 日本人スタッフ</div>
+    <div class="tl-id id-block">🇯🇵 Staf Jepang</div>
+  </div>
+  <div class="staff-grid reveal">
+    <div class="staff-card">
+      <div class="staff-avatar">👷</div>
+      <span class="staff-flag">🇯🇵</span>
+      <div class="staff-role-ja ja-block">代表・棟梁</div>
+      <div class="staff-role-id id-block">Direktur &amp; Master Pengrajin</div>
+      <div class="staff-name ja-block">熊野 代表</div>
+      <div class="staff-name id-block">Kumano (Direktur)</div>
+      <div class="staff-spec-ja ja-block">建具全般・家具製造・施工管理を担当。チームをリードし、品質を守ります。</div>
+      <div class="staff-spec-id id-block">Menangani semua pekerjaan kusen, furnitur, dan pengawasan konstruksi. Memimpin tim dan menjaga kualitas.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">🔨</div>
+      <span class="staff-flag">🇯🇵</span>
+      <div class="staff-role-ja ja-block">大工・内装職人</div>
+      <div class="staff-role-id id-block">Tukang Kayu &amp; Interior</div>
+      <div class="staff-name ja-block">日本人職人 A</div>
+      <div class="staff-name id-block">Pengrajin Jepang A</div>
+      <div class="staff-spec-ja ja-block">造作工事・内装仕上げ専門。経験20年以上の熟練職人。</div>
+      <div class="staff-spec-id id-block">Spesialis pekerjaan kayu dan finishing interior. Pengrajin berpengalaman 20+ tahun.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">🪟</div>
+      <span class="staff-flag">🇯🇵</span>
+      <div class="staff-role-ja ja-block">建具職人</div>
+      <div class="staff-role-id id-block">Pengrajin Kusen</div>
+      <div class="staff-name ja-block">日本人職人 B</div>
+      <div class="staff-name id-block">Pengrajin Jepang B</div>
+      <div class="staff-spec-ja ja-block">サッシ・シャッター・自動ドアの施工。金属・木製建具を得意とします。</div>
+      <div class="staff-spec-id id-block">Pemasangan sash, shutter, dan pintu otomatis. Ahli dalam kusen logam dan kayu.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">📐</div>
+      <span class="staff-flag">🇯🇵</span>
+      <div class="staff-role-ja ja-block">家具職人・設計</div>
+      <div class="staff-role-id id-block">Pembuat Furnitur &amp; Desainer</div>
+      <div class="staff-name ja-block">日本人職人 C</div>
+      <div class="staff-name id-block">Pengrajin Jepang C</div>
+      <div class="staff-spec-ja ja-block">オーダーメイド家具の設計・製造。お客様のご要望を丁寧に形にします。</div>
+      <div class="staff-spec-id id-block">Desain dan pembuatan furnitur pesanan. Mewujudkan kebutuhan pelanggan dengan penuh perhatian.</div>
+    </div>
+  </div>
+
+  <hr class="staff-divider">
+
+  <div class="staff-team-label reveal">
+    <div class="tl-ja ja-block">🇮🇩 インドネシア人スタッフ（6名）</div>
+    <div class="tl-id id-block">🇮🇩 Staf Indonesia (6 Orang)</div>
+  </div>
+  <div class="staff-grid reveal">
+    <div class="staff-card">
+      <div class="staff-avatar" style="background:linear-gradient(135deg,#B22234,#FFFFFF)">🇮🇩</div>
+      <span class="staff-flag">🇮🇩</span>
+      <div class="staff-role-ja ja-block">インドネシア人職人リーダー</div>
+      <div class="staff-role-id id-block">Ketua Pengrajin Indonesia</div>
+      <div class="staff-name ja-block">インドネシア職人 1</div>
+      <div class="staff-name id-block">Pengrajin Indonesia 1</div>
+      <div class="staff-spec-ja ja-block">チームのリーダー格。木工・建具全般に精通し、後輩の指導も担います。</div>
+      <div class="staff-spec-id id-block">Pemimpin tim. Ahli dalam pekerjaan kayu dan kusen, juga membimbing rekan-rekan yang lebih junior.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">🪵</div>
+      <span class="staff-flag">🇮🇩</span>
+      <div class="staff-role-ja ja-block">木工・内装職人</div>
+      <div class="staff-role-id id-block">Pengrajin Kayu &amp; Interior</div>
+      <div class="staff-name ja-block">インドネシア職人 2</div>
+      <div class="staff-name id-block">Pengrajin Indonesia 2</div>
+      <div class="staff-spec-ja ja-block">内装仕上工事・木工工事を担当。細部まで丁寧な仕事が評判です。</div>
+      <div class="staff-spec-id id-block">Menangani pekerjaan finishing interior dan kayu. Dikenal atas ketelitiannya pada setiap detail.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">🔧</div>
+      <span class="staff-flag">🇮🇩</span>
+      <div class="staff-role-ja ja-block">建具・サッシ職人</div>
+      <div class="staff-role-id id-block">Pengrajin Kusen &amp; Sash</div>
+      <div class="staff-name ja-block">インドネシア職人 3</div>
+      <div class="staff-name id-block">Pengrajin Indonesia 3</div>
+      <div class="staff-spec-ja ja-block">金属建具・サッシの取付けを得意とします。正確な施工で現場を支えます。</div>
+      <div class="staff-spec-id id-block">Ahli pemasangan kusen logam dan sash. Mendukung lapangan dengan pengerjaan yang presisi.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">🏠</div>
+      <span class="staff-flag">🇮🇩</span>
+      <div class="staff-role-ja ja-block">内装・床仕上職人</div>
+      <div class="staff-role-id id-block">Pengrajin Lantai &amp; Interior</div>
+      <div class="staff-name ja-block">インドネシア職人 4</div>
+      <div class="staff-name id-block">Pengrajin Indonesia 4</div>
+      <div class="staff-spec-ja ja-block">床仕上工事・クロス工事・壁張りを担当。品質へのこだわりが強みです。</div>
+      <div class="staff-spec-id id-block">Menangani pekerjaan lantai, wallpaper, dan pelapisan dinding. Keunggulannya adalah komitmen terhadap kualitas.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">🪑</div>
+      <span class="staff-flag">🇮🇩</span>
+      <div class="staff-role-ja ja-block">家具製造職人</div>
+      <div class="staff-role-id id-block">Pembuat Furnitur</div>
+      <div class="staff-name ja-block">インドネシア職人 5</div>
+      <div class="staff-name id-block">Pengrajin Indonesia 5</div>
+      <div class="staff-spec-ja ja-block">家具工事・造作工事を担当。オーダーメイド家具の製造に力を発揮します。</div>
+      <div class="staff-spec-id id-block">Menangani pekerjaan furnitur dan carpentry. Unggul dalam pembuatan furnitur pesanan.</div>
+    </div>
+    <div class="staff-card">
+      <div class="staff-avatar">⚒️</div>
+      <span class="staff-flag">🇮🇩</span>
+      <div class="staff-role-ja ja-block">大工・多能工</div>
+      <div class="staff-role-id id-block">Tukang Kayu Serbabisa</div>
+      <div class="staff-name ja-block">インドネシア職人 6</div>
+      <div class="staff-name id-block">Pengrajin Indonesia 6</div>
+      <div class="staff-spec-ja ja-block">大工工事全般をこなす多能工。現場の頼れる存在です。</div>
+      <div class="staff-spec-id id-block">Tukang kayu serbabisa yang menguasai berbagai pekerjaan konstruksi. Sosok yang selalu diandalkan di lapangan.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WORKS -->
+<section id="works" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-kana ja-block">PORTFOLIO</span>
+    <span class="sec-kana id-block">PORTOFOLIO</span>
+    <span class="sec-title-ja ja-block">施工実績</span>
+    <span class="sec-title-id id-block">Hasil Pekerjaan Kami</span>
+    <div class="sec-divider"></div>
+    <p class="ja-block" style="font-size:.85rem;color:var(--muted);margin-top:.5rem">※写真は施主様のご許可をいただいた施工例です</p>
+    <p class="id-block" style="font-size:.85rem;color:var(--muted);margin-top:.5rem;font-style:italic">※Foto adalah contoh pekerjaan dengan izin dari pemilik proyek</p>
+  </div>
+  <div class="works-grid">
+    <div class="work-card reveal">
+      <div class="work-img">🚪</div>
+      <div class="work-body">
+        <div class="work-cat ja-block">建具工事</div>
+        <div class="work-cat id-block">Pekerjaan Kusen &amp; Pintu</div>
+        <div class="work-title-ja ja-block">住宅 木製建具 取付け工事</div>
+        <div class="work-title-id id-block">Pemasangan Kusen Kayu Rumah Tinggal</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-img">🪵</div>
+      <div class="work-body">
+        <div class="work-cat ja-block">家具工事</div>
+        <div class="work-cat id-block">Pekerjaan Furnitur</div>
+        <div class="work-title-ja ja-block">オーダーメイド収納家具 製造・施工</div>
+        <div class="work-title-id id-block">Pembuatan &amp; Pemasangan Lemari Pesanan</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-img">🏢</div>
+      <div class="work-body">
+        <div class="work-cat ja-block">内装仕上工事</div>
+        <div class="work-cat id-block">Interior Finishing</div>
+        <div class="work-title-ja ja-block">店舗内装 床・壁・天井仕上げ</div>
+        <div class="work-title-id id-block">Finishing Interior Toko (Lantai, Dinding, Plafon)</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-img">🔩</div>
+      <div class="work-body">
+        <div class="work-cat ja-block">建具工事</div>
+        <div class="work-cat id-block">Pekerjaan Kusen</div>
+        <div class="work-title-ja ja-block">シャッター・サッシ 取付け工事</div>
+        <div class="work-title-id id-block">Pemasangan Shutter &amp; Sash</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-img">🛁</div>
+      <div class="work-body">
+        <div class="work-cat ja-block">設備工事</div>
+        <div class="work-cat id-block">Pekerjaan Fasilitas</div>
+        <div class="work-title-ja ja-block">ユニットバス 取付け工事</div>
+        <div class="work-title-id id-block">Pemasangan Unit Kamar Mandi</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <div class="work-img">🏘</div>
+      <div class="work-body">
+        <div class="work-cat ja-block">大工工事</div>
+        <div class="work-cat id-block">Pertukangan</div>
+        <div class="work-title-ja ja-block">アパート リフォーム 造作工事</div>
+        <div class="work-title-id id-block">Renovasi Apartemen &amp; Pekerjaan Kayu</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- INDONESIA CONNECTION -->
+<div class="indo-section" id="indonesia">
+  <div class="indo-inner">
+    <div class="indo-flags reveal">
+      <span>🇯🇵</span>
+      <span style="font-size:1.5rem;color:rgba(255,255,255,.4)">×</span>
+      <span>🇮🇩</span>
+    </div>
+    <h2 class="indo-title-ja ja-block reveal">インドネシアとの絆</h2>
+    <h2 class="indo-title-id id-block reveal" style="font-family:'Playfair Display',serif;font-size:1.8rem;font-style:italic;color:#7EB8A0;margin-bottom:.5rem">Ikatan dengan Indonesia</h2>
+    <div class="sec-divider" style="background:#7EB8A0"></div>
+
+    <p class="indo-msg-ja ja-block reveal">熊野建具家具製作所では、インドネシア出身の優秀な職人さんたちが、北海道の現場で毎日活躍しています。異なる文化を持つ仲間たちが、同じ「ものづくり」の情熱でつながり、日本品質の仕事を一緒に作り上げています。<br><br>遠く離れたインドネシアにいるご家族の皆さまへ：あなたの大切な方は、北海道の地で誠実に、誇りを持って働いています。</p>
+    <p class="indo-msg-id id-block reveal">Di Kumano Furniture &amp; Joinery, para pengrajin berbakat dari Indonesia bekerja setiap hari di lapangan Hokkaido. Rekan-rekan dari budaya yang berbeda bersatu melalui semangat yang sama yaitu menciptakan karya terbaik dan bersama-sama menghasilkan pekerjaan berkualitas Jepang.<br><br>Kepada keluarga di Indonesia yang tercinta: orang yang Anda sayangi bekerja dengan jujur dan penuh kebanggaan di tanah Hokkaido.</p>
+
+    <div class="indo-badges reveal">
+      <span class="indo-badge ja-block">📍 北海道苫小牧市</span>
+      <span class="indo-badge ja-block">🤝 日本語・インドネシア語対応</span>
+      <span class="indo-badge ja-block">🏡 生活サポートあり</span>
+      <span class="indo-badge id-block">📍 Tomakomai, Hokkaido</span>
+      <span class="indo-badge id-block">🤝 Komunikasi Jepang &amp; Indonesia</span>
+      <span class="indo-badge id-block">🏡 Ada Dukungan Kehidupan</span>
+    </div>
+
+    <div class="indo-quote reveal">
+      <p class="ja-block">「私たちは国籍を超えたチームです。インドネシアの仲間たちの技術力と真面目さは、私たちの大きな誇りです。」</p>
+      <p class="id-block" style="display:block">"Kami adalah tim yang melampaui batas kebangsaan. Kemampuan dan keseriusan rekan-rekan Indonesia adalah kebanggaan besar kami."</p>
+      <p style="color:rgba(255,255,255,.5);font-size:.8rem;margin-top:.6rem">— 有限会社 熊野建具家具製作所 / Kumano Furniture &amp; Joinery Co., Ltd.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ACCESS -->
+<section id="access">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-kana ja-block">ACCESS &amp; INFO</span>
+    <span class="sec-kana id-block">LOKASI &amp; INFO</span>
+    <span class="sec-title-ja ja-block">アクセス・会社情報</span>
+    <span class="sec-title-id id-block">Lokasi &amp; Informasi Perusahaan</span>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="access-grid reveal">
+    <div>
+      <table class="access-table">
+        <tr>
+          <td><span class="ja-text">会社名</span><span class="id-text">Nama</span></td>
+          <td><span class="ja-text">有限会社 熊野建具家具製作所</span><span class="id-text">Kumano Furniture &amp; Joinery Co., Ltd.</span></td>
+        </tr>
+        <tr>
+          <td><span class="ja-text">住所</span><span class="id-text">Alamat</span></td>
+          <td><span class="ja-text">〒053-0052<br>北海道苫小牧市新開町3-9-5</span><span class="id-text">3-9-5 Shinkai-cho, Tomakomai, Hokkaido 053-0052</span></td>
+        </tr>
+        <tr>
+          <td>TEL</td>
+          <td><a href="tel:0144552771" style="color:var(--wood);font-weight:700;text-decoration:none">0144-55-2771</a></td>
+        </tr>
+        <tr>
+          <td><span class="ja-text">最寄り</span><span class="id-text">Stasiun Terdekat</span></td>
+          <td><span class="ja-text">JR沼ノ端駅 約4.8km<br>バス停：経済高校前（あつまバス）徒歩約4分</span><span class="id-text">Stasiun JR Numanohata ±4.8km<br>Halte Bus: Keizai Koko Mae, jalan kaki ±4 menit</span></td>
+        </tr>
+        <tr>
+          <td><span class="ja-text">営業時間</span><span class="id-text">Jam Operasional</span></td>
+          <td><span class="ja-text">平日 8:00〜17:00（要確認）</span><span class="id-text">Senin–Jumat 8:00〜17:00 (harap konfirmasi)</span></td>
+        </tr>
+      </table>
+    </div>
+    <div>
+      <div class="map-box">
+        <span style="font-size:3rem">🗺</span>
+        <span class="ja-block" style="color:rgba(255,255,255,.6);font-size:.85rem">北海道苫小牧市新開町3-9-5</span>
+        <span class="id-block" style="color:rgba(255,255,255,.6);font-size:.85rem">Shinkai-cho 3-9-5, Tomakomai</span>
+        <a href="https://maps.google.com/?q=42.662512,141.644461" target="_blank">Google マップで開く / Buka di Google Maps</a>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-warm">
+<div class="container">
+  <div class="sec-head reveal">
+    <span class="sec-kana ja-block">CONTACT US</span>
+    <span class="sec-kana id-block">HUBUNGI KAMI</span>
+    <span class="sec-title-ja ja-block">お問い合わせ</span>
+    <span class="sec-title-id id-block">Hubungi Kami</span>
+    <div class="sec-divider"></div>
+  </div>
+  <div class="contact-box reveal">
+    <div class="contact-methods">
+      <div class="cmethod">
+        <div class="cmethod-icon">📞</div>
+        <div class="cmethod-label-ja ja-block">お電話でのご相談</div>
+        <div class="cmethod-label-id id-block">Hubungi via Telepon</div>
+        <div class="cmethod-val">0144-55-2771</div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.4rem" class="ja-block">平日 8:00〜17:00</p>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:.4rem" class="id-block">Senin–Jumat 8:00〜17:00</p>
+      </div>
+      <div class="cmethod">
+        <div class="cmethod-icon">✉️</div>
+        <div class="cmethod-label-ja ja-block">メールフォーム</div>
+        <div class="cmethod-label-id id-block">Formulir Email</div>
+        <div class="cmethod-val" style="font-size:.85rem;color:var(--muted)" class="ja-block">下記フォームよりどうぞ</div>
+        <div class="cmethod-val" style="font-size:.85rem;color:var(--muted)" class="id-block">Silakan gunakan formulir di bawah</div>
+      </div>
+    </div>
+    <form onsubmit="alert(document.body.classList.contains('lang-ja')?'お問い合わせを受け付けました。折り返しご連絡いたします。':'Pesan Anda telah diterima. Kami akan menghubungi Anda kembali.');return false;">
+      <div>
+        <div class="form-label"><span class="ja-text">お名前 / 会社名</span><span class="id-text"> &nbsp;— Nama / Nama Perusahaan</span></div>
+        <input type="text" placeholder="例: 山田太郎 / Contoh: Budi Santoso" required>
+      </div>
+      <div>
+        <div class="form-label"><span class="ja-text">電話番号</span><span class="id-text"> &nbsp;— Nomor Telepon</span></div>
+        <input type="tel" placeholder="例: 0144-XX-XXXX">
+      </div>
+      <div>
+        <div class="form-label"><span class="ja-text">メールアドレス</span><span class="id-text"> &nbsp;— Alamat Email</span></div>
+        <input type="email" placeholder="例: info@example.com">
+      </div>
+      <div>
+        <div class="form-label">
+          <span class="ja-text">お問い合わせ内容</span>
+          <span class="id-text"> &nbsp;— Jenis Pertanyaan</span>
+        </div>
+        <select>
+          <option class="ja-block" value="">--- 選択してください / Pilih ---</option>
+          <option value="建具工事">建具工事のご相談 / Konsultasi Pekerjaan Kusen</option>
+          <option value="家具製造">家具製造・オーダーメイド / Pesanan Furnitur</option>
+          <option value="内装工事">内装工事のご相談 / Konsultasi Interior</option>
+          <option value="採用">採用・仕事について / Lowongan Kerja</option>
+          <option value="その他">その他 / Lainnya</option>
+        </select>
+      </div>
+      <div>
+        <div class="form-label"><span class="ja-text">詳細・ご要望</span><span class="id-text"> &nbsp;— Detail &amp; Permintaan</span></div>
+        <textarea placeholder="ご自由にお書きください / Tulis dengan bebas"></textarea>
+      </div>
+      <button type="submit" class="form-btn">
+        <span class="ja-text">送信する</span>
+        <span class="id-text">Kirim</span>
+      </button>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-ja">有限会社 熊野建具家具製作所</div>
+  <div class="footer-logo-id">Kumano Furniture &amp; Joinery Co., Ltd.</div>
+  <p>〒053-0052 北海道苫小牧市新開町3-9-5</p>
+  <p>TEL: 0144-55-2771</p>
+  <p class="ja-block" style="margin-top:.5rem;font-size:.8rem;color:rgba(255,255,255,.4)">建具工事業 ・ 内装仕上工事業 ・ 大工工事業</p>
+  <p class="id-block" style="margin-top:.5rem;font-size:.8rem;color:rgba(255,255,255,.4)">Konstruksi Kusen · Interior Finishing · Pertukangan</p>
+  <div class="footer-copy">&copy; 2024 有限会社 熊野建具家具製作所 / Kumano Furniture &amp; Joinery Co., Ltd. All Rights Reserved.</div>
+</footer>
+
+<script>
+// 言語切替
+function setLang(lang){
+  document.body.className='lang-'+lang;
+  document.getElementById('btn-ja').classList.toggle('on',lang==='ja');
+  document.getElementById('btn-id').classList.toggle('on',lang==='id');
+  localStorage.setItem('kumano_lang',lang);
+}
+// 初期言語（保存あれば復元）
+(function(){
+  const saved=localStorage.getItem('kumano_lang');
+  if(saved&&saved!=='ja')setLang(saved);
+})();
+
+// スクロールアニメーション
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+
+<script>
+(function(){
+  var t=document.getElementById("ysNavToggle");
+  var m=document.getElementById("ysNavMobile");
+  if(!t||!m) return;
+  t.addEventListener("click",function(){
+    t.classList.toggle("open");
+    m.classList.toggle("open");
+  });
+  window.ysCloseMenu=function(){
+    t.classList.remove("open");
+    m.classList.remove("open");
+  };
+})();
+</script>
+</body>
+</html>
